@@ -3,6 +3,10 @@
     "nursing-mastery": {
       "type": "http",
       "url": "https://www.nursingmastery.com/mcp"
+    },
+    "nursing-mastery-account": {
+      "type": "http",
+      "url": "https://www.nursingmastery.com/mcp/nurse"
     }
   }
 }

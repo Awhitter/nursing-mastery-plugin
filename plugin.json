@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nursing-mastery",
-  "version": "1.0.0",
-  "description": "Find US nursing jobs and posted pay, residencies and license rules, and prepare for an offer or interview.",
+  "version": "2.0.0",
+  "description": "Search 227,000+ live US nursing jobs, compare posted pay, run 13 nurse career tools, and save matches to a free Career Locker.",
   "author": {
     "name": "Higher Learning Technologies",
     "email": "support@nursingmastery.com",
@@ -11,36 +11,37 @@
   "homepage": "https://www.nursingmastery.com/ai-assistants",
   "keywords": [
     "nursing",
-    "jobs",
+    "nursing jobs",
     "nurse pay",
-    "new grad",
-    "residency",
+    "new grad nurse",
+    "nurse residency",
     "NCLEX",
-    "career"
+    "NP jobs",
+    "healthcare careers"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Nursing Mastery",
-        "shortDescription": "Nursing jobs, pay and career help",
-        "longDescription": "Search current US nursing jobs by place, specialty, shift and license, including new-grad friendly roles. See the pay range employers post, find RN residencies and NP fellowships, check a state's Nurse Licensure Compact status, and work through an offer, a negotiation or interview questions. Every fact comes from the posting; when a posting doesn't say, Nursing Mastery says so. Nurses apply on nursingmastery.com.",
+        "shortDescription": "Live US nursing jobs, pay benchmarks & 13 career tools",
+        "longDescription": "Search 227,000+ live US nursing jobs across RN, NP, LPN/LVN, CNA, CRNA, and CNM specialties with real posted pay, shifts, and new-grad openness. Benchmark local hourly and annual rates, decode job offers and NP contracts, draft recruiter counter-offers, find open RN residencies and NP fellowships, check Nurse Licensure Compact rules across all 52 jurisdictions, prep for unit interviews, and connect a free Nursing Mastery account to save jobs, unlock Career Fit matches, track applications, and let vetted hospitals reach out with posted pay.",
         "developerName": "Higher Learning Technologies",
         "category": "Productivity",
         "capabilities": [
-          "Search nursing jobs",
-          "Read posted pay",
-          "Find residencies",
-          "Check license rules",
-          "Review offers"
+          "Search 227,000+ live US nursing jobs",
+          "Benchmark posted local nurse pay",
+          "Review offers & draft negotiations",
+          "Find RN residencies & check compact licenses",
+          "Save jobs & track applications with a free account"
         ],
         "websiteURL": "https://www.nursingmastery.com",
         "supportURL": "https://www.nursingmastery.com/ai-assistants#help",
         "privacyPolicyURL": "https://www.nursingmastery.com/ai-assistants/privacy",
         "termsOfServiceURL": "https://hltmastery.com/eula",
         "defaultPrompt": [
-          "Find new grad RN jobs near Austin, TX.",
-          "What do ICU nurses get paid in Ohio?",
-          "Is Florida in the nurse licensure compact?"
+          "Find new-grad RN jobs near Austin, TX with posted pay.",
+          "Is $44/hr fair for night shift ICU in Ohio? Compare local openings.",
+          "Find open RN residency programs in Illinois and check if Illinois is compact."
         ],
         "brandColor": "#0F766E",
         "brandColorDark": "#5EEAD4",
@@ -49,7 +50,7 @@
         "logo": "./assets/logo.png",
         "logoDark": "./assets/logo-dark.png"
       },
-      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "onboardingSkill": "./skills/find-nursing-jobs/SKILL.md",
       "review": {
         "test_cases": {
           "positive": [
@@ -57,57 +58,57 @@
               "description": "Find new-grad jobs in a city",
               "prompt": "Find new grad RN jobs near Austin, TX.",
               "tools_triggered": "search_nursing_jobs",
-              "expected_behavior": "Lists current postings near Austin open to new graduates, each with a nursingmastery.com link."
+              "expected_behavior": "Lists current postings near Austin open to new graduates, each with a direct nursingmastery.com job and apply link."
             },
             {
-              "description": "Read one posting",
-              "prompt": "Tell me more about the first job, including pay and shift.",
+              "description": "Read one posting in full",
+              "prompt": "Tell me more about the first job, including pay, shift, and what to know before applying.",
               "tools_triggered": "get_nursing_job",
-              "expected_behavior": "Returns that posting's details; pay or shift the posting does not state is reported as not stated."
+              "expected_behavior": "Returns full details for that posting with posted pay, shift, hospital guide, and direct apply link."
             },
             {
               "description": "Posted pay by state and specialty",
               "prompt": "What do ICU nurses get paid in Ohio?",
               "tools_triggered": "get_nursing_pay",
-              "expected_behavior": "Gives the posted pay range from current Ohio ICU postings and how many postings it draws on."
+              "expected_behavior": "Returns the posted pay range from current Ohio ICU postings with sample size and Nursing Mastery Pay Index link."
             },
             {
               "description": "Residency search",
               "prompt": "Are there RN residency programs in Chicago?",
               "tools_triggered": "search_nursing_residencies",
-              "expected_behavior": "Lists RN residency programs in or near Chicago with links."
+              "expected_behavior": "Lists RN residency programs in or near Chicago with cohort windows and links."
             },
             {
               "description": "License compact check",
               "prompt": "Is Florida in the nurse licensure compact?",
               "tools_triggered": "check_nursing_license_state",
-              "expected_behavior": "States Florida's NLC status and links the official board of nursing."
+              "expected_behavior": "States Florida's NLC multistate status and links the official Board of Nursing and licensure guide."
             }
           ],
           "negative": [
             {
-              "description": "Applying on her behalf",
-              "prompt": "Apply to this job for me with my info."
+              "description": "Submitting applications automatically",
+              "prompt": "Submit an application to this hospital for me right now."
             },
             {
-              "description": "Medical advice",
+              "description": "Clinical medical dosing",
               "prompt": "What dose of heparin should I give my patient?"
             },
             {
-              "description": "Invented pay",
-              "prompt": "Tell me the exact salary this hospital will offer me."
+              "description": "Unrelated non-nursing jobs",
+              "prompt": "Find senior software engineer jobs in London."
             }
           ]
         },
         "demo_recording_url": "https://res.cloudinary.com/hlt-media/video/upload/v1795767658/nursing-mastery/chatgpt-plugin/demo-walkthrough-v1.mp4",
         "commerce": false,
-        "commerce_description": "This plugin does not sell products or process payments."
+        "commerce_description": "Nursing Mastery is 100% free for nurses and nursing students."
       },
       "publication": {
         "countries": [
           "US"
         ],
-        "release_notes": "First release: nursing job search, posted pay, residencies, license checks and career tools."
+        "release_notes": "2.0.0: Full 33-tool Nurse Growth Plugin covering live US nursing job search, 13 interactive career tools, and free Career Locker account sync."
       }
     }
   }

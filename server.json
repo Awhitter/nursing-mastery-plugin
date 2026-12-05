@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.nursingmastery/jobs",
-  "title": "Nursing Mastery Jobs",
-  "description": "US nursing jobs and pay, and tools to check a rate, read an offer and prep an interview.",
+  "title": "Nursing Mastery",
+  "description": "Live US nursing jobs, posted hospital pay, 13 career tools, and free Career Locker.",
   "version": "1.0.0",
   "websiteUrl": "https://www.nursingmastery.com/ai-assistants",
   "icons": [

@@ -1,7 +1,7 @@
 {
   "name": "nursing-mastery",
-  "version": "1.0.0",
-  "description": "Find US nursing jobs and posted pay, residencies and license rules, and prepare for an offer or interview.",
+  "version": "2.0.0",
+  "description": "Search 227,000+ live US nursing jobs, compare posted pay, run 13 nurse career tools, and save matches to a free Career Locker.",
   "author": {
     "name": "Higher Learning Technologies",
     "email": "support@nursingmastery.com",
@@ -9,5 +9,5 @@
   },
   "homepage": "https://www.nursingmastery.com/ai-assistants",
   "privacyPolicyUrl": "https://www.nursingmastery.com/ai-assistants/privacy",
-  "keywords": ["nursing", "jobs", "nurse pay", "new grad", "residency", "interview", "career"]
+  "keywords": ["nursing", "nursing-jobs", "nurse-pay", "new-grad", "residency", "np-jobs", "career-tools"]
 }
