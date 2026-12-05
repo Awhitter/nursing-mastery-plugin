@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nursing-mastery": {
+      "type": "http",
+      "url": "https://www.nursingmastery.com/mcp"
+    }
+  }
+}

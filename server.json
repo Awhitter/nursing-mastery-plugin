@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.nursingmastery/jobs",
+  "title": "Nursing Mastery Jobs",
+  "description": "US nursing jobs and pay, and tools to check a rate, read an offer and prep an interview.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.nursingmastery.com/ai-assistants",
+  "icons": [
+    {
+      "src": "https://www.nursingmastery.com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.nursingmastery.com/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/Awhitter/nursing-mastery-plugin",
+    "source": "github"
+  }
+}

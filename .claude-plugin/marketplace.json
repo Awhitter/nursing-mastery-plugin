@@ -1,0 +1,27 @@
+{
+  "name": "nursing-mastery",
+  "owner": {
+    "name": "Higher Learning Technologies",
+    "email": "support@nursingmastery.com"
+  },
+  "metadata": {
+    "description": "Official Nursing Mastery plugin for US nursing jobs, posted pay, new-grad residencies, licensure rules, and career tools.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "nursing-mastery",
+      "source": "./",
+      "description": "Find US nursing jobs and posted pay, residencies and license rules, and prepare for an offer or interview.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Higher Learning Technologies",
+        "email": "support@nursingmastery.com"
+      },
+      "homepage": "https://www.nursingmastery.com/ai-assistants",
+      "repository": "https://github.com/Awhitter/nursing-mastery-plugin",
+      "license": "MIT",
+      "keywords": ["nursing", "jobs", "nurse-pay", "new-grad", "residency", "nclex", "career"]
+    }
+  ]
+}

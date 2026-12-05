@@ -1,0 +1,13 @@
+{
+  "name": "nursing-mastery",
+  "version": "1.0.0",
+  "description": "Find US nursing jobs and posted pay, residencies and license rules, and prepare for an offer or interview.",
+  "author": {
+    "name": "Higher Learning Technologies",
+    "email": "support@nursingmastery.com",
+    "url": "https://www.nursingmastery.com"
+  },
+  "homepage": "https://www.nursingmastery.com/ai-assistants",
+  "privacyPolicyUrl": "https://www.nursingmastery.com/ai-assistants/privacy",
+  "keywords": ["nursing", "jobs", "nurse pay", "new grad", "residency", "interview", "career"]
+}
