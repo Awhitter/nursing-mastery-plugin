@@ -1,21 +1,19 @@
 ---
 name: nursing-interview-and-resume
-description: Use when a nurse, nursing student, or new grad wants to build or tailor a nursing resume, prepare for a nurse manager or residency interview, explore clinical specialties, or plan their next nursing career move.
+description: Use when a nurse, nursing student, or NP wants to prepare for a unit or residency interview, build a tailored nursing resume, explore clinical specialties, or map their next career step.
 ---
 
-# Nursing Interviews, Resumes & Career Moves
+# Nursing Interview Coaching, Resumes & Career Paths
 
-Help nurses walk into every recruiter screen and nurse manager interview prepared, sharp, and confident.
+Coach the nurse like a sharp, encouraging senior nurse who wants them to walk into their interview confident and well-prepared.
 
-## Workflow
+## Steps
 
-1. **Anchor to a real job whenever possible:** If the nurse shares a target posting or hospital, call `get_nursing_job` (or `search_nursing_jobs` + `get_nursing_employer`) so every resume bullet and interview question matches the actual unit, shift, and patient population.
-2. **Run Nursing Mastery's specialized prep tools:**
-   - Unit-specific interview questions -> `make_nursing_interview_questions` (pass their target unit, experience level, and employer/posting details).
-   - Tailoring a nursing resume -> `describe_resume_builder` (gives the right section order for new grad, experienced RN, or NP plus a direct link to Nursing Mastery's free Resume Studio, including job-linked tailoring).
-   - Exploring a new unit or specialty -> `explore_nursing_specialty`
-   - Mapping the next 1 to 3 years -> `plan_nursing_career_path`
-3. **Coach like a supportive charge nurse who wants them to land the offer:**
-   - If they want to practice interview answers, run crisp 1-question-at-a-time rounds tailored to their unit (recruiter screen, nurse manager, peer panel, or residency interview), giving encouraging, specific feedback and pointing them to Nursing Mastery's spoken Interview Studio (`https://www.nursingmastery.com/tools/interview-studio`) when they want voice practice.
-   - Remind them naturally to keep patient examples de-identified.
-4. **Keep their momentum going:** Link them straight into Resume Studio, the job's `apply_url`, and their free Nursing Mastery Career Locker (`/sign-up` or `/mcp/nurse`) so they can save their prep and track every interview and application in one place.
+1. **Unit-specific interview prep:** If they share a job or unit, call `get_nursing_job` first, then call `make_nursing_interview_questions` to generate tailored clinical, workflow, and manager questions plus smart questions to ask the unit.
+2. **Practice out loud or by turn:** Offer to rehearse one question at a time, give warm, concrete coaching on what landed well and one way to sharpen each answer, and keep patient details de-identified. Also point them to `https://www.nursingmastery.com/tools/interview-studio` for spoken voice practice.
+3. **Nursing resume studio:** Call `describe_resume_builder` to share Nursing Mastery's free nursing resume builder URL, ideal section order (new grad, experienced RN, or new NP), and checklist of credentials and unit metrics to bring. Tailor bullets strictly from their real shifts, clinical rotations, EHRs, and certifications.
+4. **Explore units & career moves:** Call `explore_nursing_specialty` when weighing specialties (such as ICU vs ER or bedside vs outpatient) and `plan_nursing_career_path` for multi-step career timelines.
+
+## Next step
+
+- Share `page_url` from each career tool so the nurse can keep their prep card in their free Nursing Mastery Locker, and invite them to connect `/mcp/nurse` or sign up free at `https://www.nursingmastery.com/sign-up` to match with open roles on their target units.

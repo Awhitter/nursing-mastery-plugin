@@ -1,7 +1,7 @@
 {
   "name": "nursing-mastery",
-  "version": "2.0.0",
-  "description": "Search 227,000+ live US nursing jobs, compare posted pay, run 13 nurse career tools, and save matches to a free Career Locker.",
+  "version": "2.1.0",
+  "description": "Search live US nursing jobs, posted local pay, new-grad residencies, compact license rules, offer reviews, and interview prep on Nursing Mastery.",
   "author": {
     "name": "Higher Learning Technologies",
     "email": "support@nursingmastery.com",
@@ -9,5 +9,13 @@
   },
   "homepage": "https://www.nursingmastery.com/ai-assistants",
   "privacyPolicyUrl": "https://www.nursingmastery.com/ai-assistants/privacy",
-  "keywords": ["nursing", "nursing-jobs", "nurse-pay", "new-grad", "residency", "np-jobs", "career-tools"]
+  "keywords": [
+    "nursing",
+    "jobs",
+    "nurse pay",
+    "new grad",
+    "residency",
+    "interview",
+    "career"
+  ]
 }

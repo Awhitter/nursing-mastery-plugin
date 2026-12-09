@@ -5,15 +5,15 @@
     "email": "support@nursingmastery.com"
   },
   "metadata": {
-    "description": "Official Nursing Mastery plugin: 227,000+ live US nursing jobs, posted pay, 13 interactive nurse career tools, and free Career Locker.",
-    "version": "2.0.0"
+    "description": "Official Nursing Mastery plugin: live US nursing jobs, posted pay, residencies, compact license checks and free career tools.",
+    "version": "2.1.0"
   },
   "plugins": [
     {
       "name": "nursing-mastery",
       "source": "./",
-      "description": "Search 227,000+ live US nursing jobs, compare posted pay, run 13 nurse career tools, and save matches to a free Career Locker.",
-      "version": "2.0.0",
+      "description": "Search live US nursing jobs, check posted pay, find residencies, check compact license rules, and review offers and interviews on Nursing Mastery.",
+      "version": "2.1.0",
       "author": {
         "name": "Higher Learning Technologies",
         "email": "support@nursingmastery.com"
@@ -21,7 +21,15 @@
       "homepage": "https://www.nursingmastery.com/ai-assistants",
       "repository": "https://github.com/Awhitter/nursing-mastery-plugin",
       "license": "MIT",
-      "keywords": ["nursing", "nursing-jobs", "nurse-pay", "new-grad", "residency", "nclex", "career-tools"]
+      "keywords": [
+        "nursing",
+        "nursing-jobs",
+        "nurse-pay",
+        "new-grad",
+        "residency",
+        "nclex",
+        "career-tools"
+      ]
     }
   ]
 }

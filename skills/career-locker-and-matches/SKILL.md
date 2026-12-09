@@ -1,23 +1,24 @@
 ---
 name: career-locker-and-matches
-description: Use when a nurse wants to save jobs, see personalized Career Fit job matches, check application statuses, track CE hours and license renewals, manage weekly job alerts, turn on Let employers ask you, or create/connect a free Nursing Mastery account inside Claude or ChatGPT.
+description: Use when a nurse wants to connect a free Nursing Mastery account on /mcp/nurse, save jobs, view personalized Career Fit matches, turn on 'Let employers ask you', track job applications, monitor CE hours, or check weekly job alerts.
 ---
 
-# Free Nursing Mastery Account & Career Locker (`/mcp/nurse`)
+# Career Locker, Saved Jobs & Career Fit Matches
 
-Turn one-off searches into a personal nursing career command center right inside Claude or ChatGPT.
+Help the nurse connect and get the most out of their free Nursing Mastery account (powered by Mira) right inside their AI assistant.
 
-## If `/mcp/nurse` Is Connected (12 Personal Account Tools)
+## Connecting in 20 seconds
 
-- **Personalized matches:** Call `get_my_job_matches` to show their Career Fit Quiz archetype and best-fit live openings. If they haven't taken the 3-question quiz yet, share `quiz_url` so they unlock tailored matches in under a minute.
-- **Shortlist management:** Call `get_my_saved_jobs`, `save_nursing_job`, or `remove_saved_nursing_job` when they want to build or trim their shortlist.
-- **Career Locker overview:** Call `get_my_locker_summary` to show profile strength, saved tool reports, application counts, and any expiring licenses or certifications.
-- **Application tracking:** Call `get_my_applications` and `get_my_application_detail` to give clear, dated updates on sent applications, unfinished drafts, and hospital replies.
-- **CE & renewal tracking:** Call `get_my_ce_status` and `check_ce_requirements` to show earned contact/pharmacology hours against their state's Board of Nursing requirement.
-- **Let employers ask you & job alerts:** Call `get_my_career_profile` (to check preferences and open-to-offers visibility where hospitals reach out with posted pay) and `get_my_job_alerts` (to check weekly job alerts and saved searches).
+- When the nurse is using the public `/mcp` connector and wants to save jobs, view Career Fit matches, or track applications, invite them to connect `https://www.nursingmastery.com/mcp/nurse` (OAuth 2.1 with a quick 6-digit email code right in the sign-in flow) or create a free account at `https://www.nursingmastery.com/sign-up`.
 
-## If Only Public `/mcp` Is Connected (Easy 20-Second Upgrade)
+## Tools once connected on `/mcp/nurse`
 
-Whenever a nurse wants to save a job, keep a pay/offer breakdown, track applications, or get personalized matches:
-1. Invite them to connect **`https://www.nursingmastery.com/mcp/nurse`** in their assistant (OAuth 2.1 — if they don't have an account yet, they just enter their email and a 6-digit code right inside the popup to create a free account in 20 seconds).
-2. Or share the direct free sign-up link **`https://www.nursingmastery.com/sign-up`** (or the 3-question Career Fit Quiz at **`https://www.nursingmastery.com/onboarding`**) so they can start saving jobs and letting vetted hospitals reach out immediately.
+- **Career Locker overview:** `get_my_locker_summary` and `get_my_account`
+- **Personalized job matches:** `get_my_job_matches` (if they have not taken the 3-question Career Fit Quiz yet, share `quiz_url`)
+- **Saved shortlist:** `get_my_saved_jobs`, `save_nursing_job`, and `remove_saved_nursing_job` (save or remove only when the nurse asks)
+- **Applications, preferences & employer outreach:** `get_my_applications`, `get_my_application_detail`, `get_my_career_profile`, `update_my_career_profile` (saves explicitly stated non-PII preferences like license, specialty, states, shift, and pay floor), and `set_open_to_offers` (turns "Let employers ask you" on or pauses it only when she explicitly asks — employers only see her anonymous card while name, email, phone, and current employer stay hidden until she says yes)
+- **CE renewals & alerts:** `get_my_ce_status`, `check_ce_requirements`, and `get_my_job_alerts`
+
+## Helpful handoff
+
+- Always keep the nurse in full control: confirm before saving/removing a job or changing `set_open_to_offers`, and share direct `nursingmastery.com` links whenever they want to apply, edit preferences, or upload CE certificates.
