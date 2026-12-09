@@ -12,6 +12,16 @@ Built by Higher Learning Technologies, the team behind NCLEX Mastery.
 
 Setup guide: https://www.nursingmastery.com/ai-assistants · Privacy: https://www.nursingmastery.com/ai-assistants/privacy
 
+## What a nurse sees
+
+Asked "Find new-grad RN jobs near Austin, TX with posted pay", the assistant shows live postings as cards with pay, shift and apply links:
+
+<img src="docs/screenshots/job-search.jpg" alt="Job search card listing Austin RN postings with pay, Apply, Quick brief and Details buttons" width="560">
+
+Career tools answer in a card too, and the free account signs in with an email code:
+
+<img src="docs/screenshots/pay-check.jpg" alt="Pay check card for $44 an hour ICU nights in Columbus" width="560"> <img src="docs/screenshots/sign-in.jpg" alt="Sign in to connect ChatGPT page with an email code" width="220">
+
 ## Connect it
 
 **Claude:** open [Claude connectors](https://claude.ai/settings/connectors), press **Add custom connector**, name it Nursing Mastery and paste one of the addresses above. In Claude Code:
