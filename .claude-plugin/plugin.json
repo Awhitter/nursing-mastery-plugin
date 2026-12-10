@@ -1,7 +1,7 @@
 {
   "name": "nursing-mastery",
-  "version": "2.1.0",
-  "description": "Search live US nursing jobs, posted local pay, new-grad residencies, compact license rules, offer reviews, and interview prep on Nursing Mastery.",
+  "version": "2.2.0",
+  "description": "Career help for US nurses: current nursing jobs, posted pay, offer and contract reviews, license and compact rules, residencies and interview prep.",
   "author": {
     "name": "Higher Learning Technologies",
     "email": "support@nursingmastery.com",
@@ -11,9 +11,9 @@
   "privacyPolicyUrl": "https://www.nursingmastery.com/ai-assistants/privacy",
   "keywords": [
     "nursing",
-    "jobs",
+    "nursing jobs",
     "nurse pay",
-    "new grad",
+    "nurse practitioner",
     "residency",
     "interview",
     "career"

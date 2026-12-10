@@ -1,28 +1,41 @@
 ---
 name: check-nurse-pay-and-offers
-description: Use when a nurse or NP wants to check local hourly or annual pay, evaluate a job offer or sign-on bonus, negotiate pay, review an NP contract or wRVU productivity pay, or compare shift schedules and cities.
+description: Use when a nurse or NP asks what a role pays, whether a rate or offer is fair, how to negotiate, what an NP contract or productivity (wRVU) plan really pays, or how two schedules, cities or side jobs compare on money.
 ---
 
-# Check Nurse Pay, Offers & Contracts
+# Check pay, offers and contracts
 
-Help the nurse benchmark their real numbers against live Nursing Mastery market postings and prepare confident negotiation moves.
+The nurse is about to say yes or no to money. They need to know where their number sits against what employers are posting right now, what in the offer could cost them later, and what to ask for.
 
-## Steps
+## Start with the market
 
-1. Start with `get_nursing_pay` for their state or `city` (for 361-city local pay, BEA cost-of-living buying power, rent, and CMS workplace ratings) and specialty (or license: `rn`, `lpn`, `cna`, `np`, `crna`, `cnm`) to pull live posted 25th, median, and 75th percentile pay plus hourly and sign-on medians and a direct offer-check link.
-2. Run the matching interactive career tool with the nurse's exact details in their own words:
-   - Hourly or salary rate check: `check_nursing_pay_rate`
-   - Full offer and bonus terms breakdown: `review_nursing_job_offer`
-   - Counter-offer script and talking points: `draft_nursing_negotiation`
-   - Nurse Practitioner contract clauses: `review_np_contract`
-   - NP wRVU or productivity bonus math: `estimate_np_productivity_pay`
-   - 3x12 vs 5x8, nights vs days, commute tradeoffs: `compare_nursing_schedules`
-   - Comparing pay and cost of living across cities: `compare_nursing_cities`
-   - Side gigs and extra-income take-home planning (2026 W-2 and 1099 tax math): `plan_nurse_side_gigs`
-3. Pull 2 to 3 real competing local openings via `search_nursing_jobs` with stated pay so the nurse has concrete local comps.
+Call `get_nursing_pay` with a `state` and either a `specialty` as nurses say it ("ICU", "Med Surg") or a `license` (`rn`, `lpn`, `cna`, `np`, `crna` or `cnm`). The index splits pay one way at a time, so send one of the two and never both. A `city` takes only a `license`; for a specialty, ask by `state`.
 
-## Keep the report handy
+How to read it:
 
-- Separate base rate from shift differentials, weekend premiums, call pay, and sign-on bonus ties.
-- Never invent an hourly bonus or clawback figure (like "$2.40/hr"). Quote the actual written repayment policy or note "Early repayment terms not listed: ask in writing" (full, prorated, or not stated), and include 7.65% FICA alongside 22% federal supplemental withholding on bonus net estimates.
-- Share `page_url` so the nurse can tweak numbers and save the report to their locker, and invite them to connect `/mcp/nurse` or sign up free at `https://www.nursingmastery.com/sign-up` to keep their saved reports and Career Fit matches together.
+- `annual` gives `p25`, `median` and `p75` from the `postings` that state annual pay. `hourly_median` rests on a separate set (`hourly_postings`), so the two will not always line up; give each with its own count. When `hourly_median` is `null`, say postings in that scope do not state enough hourly pay. If you divide an annual figure by 2,080 to compare, say that the arithmetic is yours.
+- `basis` says what the figures are; say it alongside them. This is pay stated on current postings, not a salary survey, and `as_of` is its date.
+- A city answer gives a median only (`p25` and `p75` are `null`) and adds `cost_of_living` (the `rpp_index`, where 100 is the US average) and `workplace_quality` (average CMS stars and the `magnet_count` among local hiring hospitals).
+- `page_url` is the pay page to share. `offer_check_url` opens the offer review on the site.
+
+## Then the nurse's own numbers
+
+These tools read the situation from `message`. Give them everything the nurse said in their words: role, state, unit, shift, base rate, differentials, bonus and its repayment terms, hours. Each asks for a missing number instead of inventing one.
+
+- One rate, fair or not: `check_nursing_pay_rate`
+- A whole offer, with bonus and commitment terms: `review_nursing_job_offer` (also takes `state`, `city`, `specialty` and `license` so it can set the offer against posted pay)
+- What to say back: `draft_nursing_negotiation`
+- An NP employment agreement: `review_np_contract` (paste the contract into `agreement_text`)
+- NP productivity pay: `estimate_np_productivity_pay` needs the wRVU rate and volume, or visits per day
+- 3x12s against 5x8s, nights against days, a longer commute: `compare_nursing_schedules` works best with hours per week and the rate for each option
+- Two cities: `compare_nursing_cities` works best with the pay in each and hours per week
+
+Extra income beside the main job is `plan_nurse_side_gigs`, and it works differently. It takes numbers, not a `message`: `license`, `base_hourly_rate`, `extra_hours_per_week`, `target_monthly_extra`, `years_experience` and `state`. Anything left out falls back to a default (an RN at $52 an hour with six spare hours a week), so ask the nurse for their rate and hours first, and say which figures were assumed.
+
+To give the nurse something concrete to point to, call `search_nursing_jobs` for the same area and specialty with `pay_listed` true and show two or three competing postings.
+
+## What to get right
+
+Keep base pay apart from differentials, call pay and bonuses; an offer can look strong on the total and weak on the base. A sign-on bonus is only as good as its repayment terms: quote what the offer says about leaving early, and when it says nothing, tell the nurse to get it in writing before signing. Do not put a dollar figure on a term the nurse did not give you. A bonus has tax withheld at the supplemental rate, so the paycheck is smaller than the headline.
+
+When the offer review can set the offer against posted pay it returns a `market_benchmark`; lead with it. The offer review writes a full report, often in 20 to 40 seconds and sometimes over a minute. Each tool returns a `page_url` where the nurse can change the numbers and run it again.

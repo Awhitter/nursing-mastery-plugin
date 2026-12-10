@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official Nursing Mastery plugin: live US nursing jobs, posted pay, residencies, compact license checks and free career tools.",
-    "version": "2.1.0"
+    "version": "2.2.0"
   },
   "plugins": [
     {
       "name": "nursing-mastery",
       "source": "./",
-      "description": "Search live US nursing jobs, check posted pay, find residencies, check compact license rules, and review offers and interviews on Nursing Mastery.",
-      "version": "2.1.0",
+      "description": "Career help for US nurses: current nursing jobs, posted pay, offer and contract reviews, license and compact rules, residencies and interview prep.",
+      "version": "2.2.0",
       "author": {
         "name": "Higher Learning Technologies",
         "email": "support@nursingmastery.com"

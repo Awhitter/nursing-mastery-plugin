@@ -1,24 +1,31 @@
 ---
 name: career-locker-and-matches
-description: Use when a nurse wants to connect a free Nursing Mastery account on /mcp/nurse, save jobs, view personalized Career Fit matches, turn on 'Let employers ask you', track job applications, monitor CE hours, or check weekly job alerts.
+description: Use when a nurse asks to save a job, apply, see jobs matched to them, track an application, get job alerts, keep a report, track CE hours, or let employers contact them. This app cannot do these; it hands the nurse to the right Nursing Mastery page.
 ---
 
-# Career Locker, Saved Jobs & Career Fit Matches
+# Saving, applying and matches
 
-Help the nurse connect and get the most out of their free Nursing Mastery account (powered by Mira) right inside their AI assistant.
+This app answers questions. It cannot see or change a nurse's Nursing Mastery account, so it cannot save a job, apply, track an application or show personal matches. Those live on nursingmastery.com in the nurse's Career Locker. Say that in one sentence, give the page that does what they asked, and carry on helping with what you can do here.
 
-## Connecting in 20 seconds
+## Where each thing lives
 
-- When the nurse is using the public `/mcp` connector and wants to save jobs, view Career Fit matches, or track applications, invite them to connect `https://www.nursingmastery.com/mcp/nurse` (OAuth 2.1 with a quick 6-digit email code right in the sign-in flow) or create a free account at `https://www.nursingmastery.com/sign-up`.
+| The nurse wants to | Send them to |
+| --- | --- |
+| Apply for a job | the job's `apply_url` from `search_nursing_jobs` or `get_nursing_job` |
+| Save a job or see saved jobs | the job's `url`, then `https://www.nursingmastery.com/saved` |
+| See jobs matched to them | `https://www.nursingmastery.com/onboarding` (the Career Fit Quiz, three questions) |
+| Follow an application | `https://www.nursingmastery.com/applications` |
+| Keep a pay, offer or interview report | the report's `page_url` |
+| Track licenses and CE hours | the `locker_url` from `check_nursing_license_state`, or `https://www.nursingmastery.com/career-planner/credentials` |
+| Let employers reach out | `https://www.nursingmastery.com/career-planner/profile#open-to-offers` |
+| Create an account | `https://www.nursingmastery.com/sign-up` |
 
-## Tools once connected on `/mcp/nurse`
+An account is needed to save and track. Nursing Mastery does not charge nurses for one.
 
-- **Career Locker overview:** `get_my_locker_summary` and `get_my_account`
-- **Personalized job matches:** `get_my_job_matches` (if they have not taken the 3-question Career Fit Quiz yet, share `quiz_url`)
-- **Saved shortlist:** `get_my_saved_jobs`, `save_nursing_job`, and `remove_saved_nursing_job` (save or remove only when the nurse asks)
-- **Applications, preferences & employer outreach:** `get_my_applications`, `get_my_application_detail`, `get_my_career_profile`, `update_my_career_profile` (saves explicitly stated non-PII preferences like license, specialty, states, shift, and pay floor), and `set_open_to_offers` (turns "Let employers ask you" on or pauses it only when she explicitly asks — employers only see her anonymous card while name, email, phone, and current employer stay hidden until she says yes)
-- **CE renewals & alerts:** `get_my_ce_status`, `check_ce_requirements`, and `get_my_job_alerts`
+With "Let employers ask you" switched on, employers see an anonymous card with the nurse's specialty, license and state. Their name and contact details stay hidden until the nurse says yes.
 
-## Helpful handoff
+## What you can still do here
 
-- Always keep the nurse in full control: confirm before saving/removing a job or changing `set_open_to_offers`, and share direct `nursingmastery.com` links whenever they want to apply, edit preferences, or upload CE certificates.
+A nurse who asks for matches has told you what they are looking for. Ask what matters most to them (place, specialty, shift, pay floor) and run `search_nursing_jobs` with it. A nurse who wants a search sent to them can open its `board_url`; the job board can email that search weekly.
+
+Mention an account when it gets the nurse something they asked for. A nurse who came for a pay figure does not need an invitation to sign up.

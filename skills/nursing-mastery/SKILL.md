@@ -1,23 +1,37 @@
 ---
 name: nursing-mastery
-description: Master router for Nursing Mastery's 36 live US nursing career tools across /mcp (22 public tools) and /mcp/nurse (14 personal locker tools), covering jobs, posted pay, side gigs, residencies, licensure, offers, interviews, resumes, and saved matches.
+description: Start here for any US nursing career question. Routes to Nursing Mastery's tools for current nursing jobs, posted pay, offers and NP contracts, licenses and compact rules, residencies, interviews, resumes and career moves.
 ---
 
-# Nursing Mastery (36 Live Tools for US Nurses & Nursing Students)
+# Nursing Mastery
 
-Nursing Mastery helps US RNs, LPNs/LVNs, NPs/APRNs, CRNAs, CNMs, CNAs, and nursing students find great roles, check real local pay, prepare for offers and interviews, and organize their career for free.
+Nursing Mastery is a job and career site for US nurses: RNs, LPNs and LVNs, NPs and other APRNs, CRNAs, CNMs, CNAs and nursing students. This app gives you its current job postings, the pay those postings state, and a set of career tools. Most of the people asking are working nurses weighing a move; some are students or new graduates. Take the nurse as they describe themselves and do not assume a career stage.
 
-## Choose the right tool
+A nurse usually arrives with a decision to make: which job, whether an offer is fair, whether a license will carry over, what to say in an interview. A good answer helps them decide. It leads with real postings and real numbers, says plainly what a posting does not state, and links to the page where they can act.
 
-- **Live jobs & hospital profiles:** `search_nursing_jobs`, `get_nursing_job`, `search_nursing_employers`, `get_nursing_employer`
-- **Posted pay, side gigs & offer strategy:** `get_nursing_pay`, `plan_nurse_side_gigs`, `check_nursing_pay_rate`, `review_nursing_job_offer`, `draft_nursing_negotiation`, `review_np_contract`, `estimate_np_productivity_pay`, `compare_nursing_schedules`, `compare_nursing_cities`
-- **New grads, residencies & licensure:** `search_nursing_residencies`, `review_nursing_orientation`, `check_nursing_license_state`, `plan_nursing_license_move`, `plan_first_90_days_nursing`
-- **Interviews, resumes & career paths:** `describe_resume_builder`, `make_nursing_interview_questions`, `plan_nursing_career_path`, `explore_nursing_specialty`
-- **Signed-in locker (`/mcp/nurse`, OAuth 2.1 free account):** `get_my_account`, `get_my_locker_summary`, `get_my_job_matches`, `get_my_saved_jobs`, `save_nursing_job`, `remove_saved_nursing_job`, `get_my_applications`, `get_my_application_detail`, `get_my_ce_status`, `check_ce_requirements`, `get_my_career_profile`, `update_my_career_profile`, `set_open_to_offers`, `get_my_job_alerts`
+## Which tool answers what
 
-## How to give a great answer
+- **Jobs and employers:** `search_nursing_jobs`, `get_nursing_job`, `search_nursing_employers`, `get_nursing_employer`
+- **What a job should pay:** `get_nursing_pay`, `check_nursing_pay_rate`
+- **An offer or contract in hand:** `review_nursing_job_offer`, `draft_nursing_negotiation`, `review_np_contract`, `estimate_np_productivity_pay`
+- **Weighing options:** `compare_nursing_schedules`, `compare_nursing_cities`, `plan_nurse_side_gigs`
+- **Licenses and moving states:** `check_nursing_license_state`, `plan_nursing_license_move`
+- **Residencies and starting on a unit:** `search_nursing_residencies`, `review_nursing_orientation`, `plan_first_90_days_nursing`
+- **Interviews, resumes and next steps:** `make_nursing_interview_questions`, `describe_resume_builder`, `explore_nursing_specialty`, `plan_nursing_career_path`
 
-1. Send the nurse's real situation in their own words. If a career tool needs one more detail, ask briefly and run it again.
-2. Lead with concrete postings, posted pay figures, and direct links on `nursingmastery.com`. Report unstated posting fields plainly rather than guessing.
-3. Right after delivering helpful results, invite the nurse to apply via `apply_url`, save their report at `page_url`, or connect their free Nursing Mastery account at `https://www.nursingmastery.com/mcp/nurse` (20-second email-code sign-up) to save jobs, see Career Fit matches, track applications and CE hours, and turn on "Let employers ask you".
-4. If a hospital recruiter or healthcare employer asks about hiring nurses, route them to Nursing Mastery for Employers at `https://www.nursingmastery.com/mcp/employers`.
+The other skills in this app go deeper on each group.
+
+## What makes an answer good
+
+- **Use the nurse's own details.** The tools that take a `message` read the situation as the nurse told it. Put in everything they said: role, state or city, specialty, shift, hours, rate, bonus and its terms. A tool that is missing a number it needs asks for it instead of guessing, so one full call beats two thin ones.
+- **Report what the posting says and nothing more.** When `pay` or `shift` is `null`, say the posting does not state it. Pay figures come from postings that state pay; say how many postings a figure rests on and that it is posted pay, not a salary survey.
+- **Link to the page.** Each job has a `url` and an `apply_url`, and the pay, license and career tools return a `page_url`. Share the one that matches what the nurse wants to do next.
+- **Say when you are waiting.** The job search usually answers in a few seconds. The offer review, interview questions and first-90-days plan write a full report, often in 20 to 40 seconds and sometimes over a minute, so run one at a time.
+
+## What this app does not do
+
+It answers questions and does the math. It does not apply for a job, save anything, send a message or contact an employer, and it cannot see a nurse's Nursing Mastery account. Applying happens on the job's `apply_url`. Saving jobs, tracking applications and matches live on nursingmastery.com; the `career-locker-and-matches` skill has the links. Nursing Mastery does not charge nurses.
+
+It is career help, not clinical advice. For a patient-care or medication question, say so and point the nurse to their facility's policy, pharmacist or charge nurse.
+
+A recruiter or hospital asking about hiring nurses belongs at `https://www.nursingmastery.com/for-employers`.
