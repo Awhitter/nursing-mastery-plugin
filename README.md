@@ -1,71 +1,56 @@
-# Nursing Mastery Plugin & Skills
+# Nursing Mastery for ChatGPT, Claude and other AI assistants
 
-Connect Claude, ChatGPT, Cursor, or any MCP assistant to **Nursing Mastery** (`nursingmastery.com`) to search **227,000+ live US nursing jobs**, check posted hospital pay, run **13 interactive nurse career tools**, and save jobs or track applications with a **free Nursing Mastery account** across **33 live MCP tools**.
+Ask your AI assistant about nursing jobs and it answers from **Nursing Mastery** (`nursingmastery.com`): live US postings with the pay each one states, posted pay by state and specialty, nurse residencies, compact license rules, and free tools for offers, schedules, interviews and career moves.
 
-Built by Higher Learning Technologies (the team behind NCLEX Mastery).
+Built by Higher Learning Technologies, the team behind NCLEX Mastery.
 
-- **Full-power Nurse MCP Server (33 tools, free OAuth account in 20 seconds):** `https://www.nursingmastery.com/mcp/nurse`
-- **Instant Public MCP Server (21 tools, no sign-in required):** `https://www.nursingmastery.com/mcp`
-- **Setup Guide:** https://www.nursingmastery.com/ai-assistants
-- **For Healthcare Employers & Recruiters:** https://www.nursingmastery.com/for-employers
-- **Privacy Policy:** https://www.nursingmastery.com/ai-assistants/privacy
+| Address | Sign-in | What it does |
+|---|---|---|
+| `https://www.nursingmastery.com/mcp` | None | 22 tools: job search, posted pay, residencies, license checks, employer profiles, side-gig pay, and 13 career tools |
+| `https://www.nursingmastery.com/mcp/nurse` | Free Nursing Mastery account (email code) | The same 22 plus 14 of the nurse's own: saved jobs, Career Fit matches, applications, CE hours, job alerts, career profile and "Let employers ask you" |
+| `https://www.nursingmastery.com/mcp/employers` | None | For hospital recruiters: local pay benchmarks, competing postings, application routing and hiring terms ([separate plugin](https://github.com/Awhitter/nursing-mastery-employers-plugin)) |
 
-## What You Can Do Inside Your AI Assistant
+Setup guide: https://www.nursingmastery.com/ai-assistants · Privacy: https://www.nursingmastery.com/ai-assistants/privacy
 
-1. **Search live US nursing jobs & apply directly:** Filter 227,000+ RN, NP, LPN/LVN, CNA, CRNA, and CNM openings by city, state, specialty, shift, shift length, and new-grad openness, complete with hospital profiles and direct Nursing Mastery apply links.
-2. **Benchmark real pay & negotiate offers:** Pull live Nursing Mastery Pay Index ranges by state, specialty, and license, break down sign-on bonuses and differentials, compare 3x12 vs 4x10 schedules, review NP contracts and RVU pay, and draft recruiter counter-offers.
-3. **Lock in new-grad residencies & compact licensure:** Find open RN residencies and NP fellowships with closing dates (ideal for nursing students months before NCLEX), verify Nurse Licensure Compact (NLC) status across 52 jurisdictions, and plan state-to-state endorsement.
-4. **Use your free Career Locker right inside chat (`/mcp/nurse`):** Sign in or create a free account in 20 seconds with a 6-digit email code directly inside the OAuth popup to save jobs with one click, pull Career Fit Quiz matches, check application status, track CE renewal hours, and turn on **Let employers ask you** so hospitals reach out with posted pay.
+## What a nurse sees
 
-## Install Nurse Career Skills (`skills.sh`)
+Asked "Find new-grad RN jobs near Austin, TX with posted pay", the assistant shows live postings as cards with pay, shift and apply links:
 
-```bash
-npx skills add Awhitter/nursing-mastery-plugin
-```
+<img src="docs/screenshots/job-search.jpg" alt="Job search card listing Austin RN postings with pay, Apply, Quick brief and Details buttons" width="560">
 
-Six focused skills built around every stage of a nurse's career:
+Career tools answer in a card too, and the free account signs in with an email code:
 
-- `nursing-mastery` — Complete routing across all 33 live MCP tools and free account setup.
-- `find-nursing-jobs` — Search live US nursing jobs, inspect hospital profiles, save picks, and apply on Nursing Mastery.
-- `check-nurse-pay-and-offers` — Benchmark posted pay, decode job offers, compare shifts or cities, review NP contracts, and draft recruiter counter-offers.
-- `new-grad-residency-and-license` — Find open RN residencies and NP fellowships, check compact license rules, plan state moves, and check state CE rules.
-- `nursing-interview-and-resume` — Build a unit-specific nursing resume, generate real interview questions for a posting, and explore nursing specialties or career paths.
-- `career-locker-and-matches` — Connect your free Nursing Mastery account (`/mcp/nurse`) to save jobs, view Career Fit matches, track applications, monitor CE renewals, and manage weekly job alerts.
+<img src="docs/screenshots/pay-check.jpg" alt="Pay check card for $44 an hour ICU nights in Columbus" width="560"> <img src="docs/screenshots/sign-in.jpg" alt="Sign in to connect ChatGPT page with an email code" width="220">
 
-## Connect in Claude
+## Connect it
 
-1. Open [Claude Connectors](https://claude.ai/settings/connectors).
-2. Choose **+ Add** -> **Add custom connector**.
-3. Name it **Nursing Mastery** and paste:
-   - `https://www.nursingmastery.com/mcp/nurse` (recommended: unlocks all 33 tools, saving jobs, Career Fit matches, Locker, applications, and CE tracking — creates a free account in 20 seconds with an email code if you don't have one yet), or
-   - `https://www.nursingmastery.com/mcp` (instant 21-tool access with no login).
+**Claude:** open [Claude connectors](https://claude.ai/settings/connectors), press **Add custom connector**, name it Nursing Mastery and paste one of the addresses above. In Claude Code:
 
-For Claude Code:
 ```bash
 claude mcp add --transport http nursing-mastery https://www.nursingmastery.com/mcp/nurse
 ```
 
-## Connect in ChatGPT, Cursor, or VS Code
+**ChatGPT:** search the app directory for Nursing Mastery once it is listed. Until then, with developer mode on, add a connector with the `/mcp` address.
 
-Add Nursing Mastery as a Streamable HTTP MCP server:
+**Cursor, VS Code and other MCP clients:**
 
 ```json
-{
-  "mcpServers": {
-    "nursing-mastery": {
-      "type": "http",
-      "url": "https://www.nursingmastery.com/mcp/nurse"
-    }
-  }
-}
+{ "mcpServers": { "nursing-mastery": { "type": "http", "url": "https://www.nursingmastery.com/mcp" } } }
 ```
 
-Want instant read-only search without OAuth first? Swap the URL to `https://www.nursingmastery.com/mcp`.
+**Skills** (`skills.sh`): `npx skills add Awhitter/nursing-mastery-plugin` installs six short guides that tell the assistant which tool fits which question:
 
-## Hiring Nurses at a Hospital or Clinic?
+- `nursing-mastery`: picks the right tool for any nurse career question
+- `find-nursing-jobs`: job search, hospital profiles and apply links
+- `check-nurse-pay-and-offers`: posted pay, offer reviews, negotiation, NP contracts, schedules and cities
+- `new-grad-residency-and-license`: residencies, NP fellowships, compact license moves and a first 90 days plan
+- `nursing-interview-and-resume`: interview questions, the resume builder, specialties and career paths
+- `career-locker-and-matches`: the free account: saved jobs, matches, applications, CE hours and alerts
 
-Nursing Mastery also serves hospital recruiters, CNOs, and residency directors at https://www.nursingmastery.com/for-employers (pay nothing until your nurse has stayed three months, then 5% at three months and 5% at one year).
+## What is in this repository
+
+This repository mirrors the package kept in the Nursing Mastery app repository (`integrations/chatgpt-plugin/`), which is the one to edit. `plugin.json`, `mcp.json`, `assets/` and `skills/` are the ChatGPT app package; `.claude-plugin/` and `.mcp.json` make the same folder a Claude plugin; `server.json` is the Official MCP Registry entry (`com.nursingmastery/jobs`).
 
 ## License
 
-Released under the [MIT License](LICENSE).
+[MIT](LICENSE)

@@ -1,19 +1,26 @@
 ---
 name: find-nursing-jobs
-description: Use when a nurse, nursing student, or new graduate wants to find US nursing jobs (RN, NP, LPN/LVN, CNA, CRNA, CNM), explore specific hospitals, compare open shifts and posted pay, save favorite postings, or apply on Nursing Mastery.
+description: Use when a nurse wants to find, filter or compare current US nursing jobs (RN, LPN/LVN, NP, CNA, CRNA) by place, specialty, shift, setting or pay, read one posting in full, or look at a hospital or health system as an employer.
 ---
 
-# Find & Apply to Live US Nursing Jobs
+# Find and compare nursing jobs
 
-Help nurses move from "what's open near me?" to a focused shortlist they can save and apply to right on Nursing Mastery.
+The nurse wants a short list they can act on today: real openings, what each pays and asks, and a link to apply. Three to five strong matches with the facts that separate them are worth more than a long list. Most searches answer in a few seconds; a narrow city search can take up to twenty.
 
-## Workflow
+## How a search usually goes
 
-1. **Run `search_nursing_jobs` immediately** with whatever location, specialty, license (`RN`, `NP`, `LPN`, `CNA`, `CRNA`, `CNM`), shift (`day`, `night`, `rotating`), shift length, setting, or new-grad filter they gave. If results are sparse, widen the radius or drop one narrow filter automatically and explain what opened up.
-2. **Enrich the top matches.** When a nurse shows interest in 1 to 3 postings, call `get_nursing_job` to surface the full role guide, posted pay placement, multiple-opening signals, and direct `apply_url`. If they name a hospital or health system, call `search_nursing_employers` and `get_nursing_employer` to show open role depth and specialties there.
-3. **Show clear, scannable cards or rows.** For each role include title, hospital, city/state, posted pay (or note if unstated), shift, new-grad openness, and the direct Nursing Mastery `apply_url`.
-4. **Turn browsing into saved progress and applications:**
-   - Give direct `apply_url` links for roles they like so they can apply on Nursing Mastery right away.
-   - If `/mcp/nurse` is connected, ask which roles they want saved (`save_nursing_job`) and offer to pull personalized matches from `get_my_job_matches`.
-   - If on the public `/mcp` server, invite them to save their shortlist and turn on weekly matching alerts with a free 20-second Nursing Mastery account (`https://www.nursingmastery.com/sign-up`) or by connecting `/mcp/nurse`.
-   - When helpful, chain straight into `get_nursing_pay`, `make_nursing_interview_questions`, or `describe_resume_builder` tailored to their favorite posting.
+1. **Search.** Call `search_nursing_jobs` with what they told you: `location`, `specialty`, `shift`, `setting`, `credential`, `employment_type`. Set `pay_listed` to true when they only want postings that state pay, and `sort` to `newest` when they ask what is new. A city search returns the nearest postings first.
+2. **Widen before you give up.** A narrow city plus a narrow specialty can return nothing. Drop one filter or move from the city to the state, and tell the nurse what you changed. `interpreted_filters` shows how the search read the request, and `broader_matches` offers near misses when extra keywords were dropped. When `total_is_lower_bound` is present, say "at least" that many. `board_url` is the same search on the site, for when they want to browse the rest.
+3. **Read the ones that matter.** Call `get_nursing_job` for the two or three they are serious about. It returns the full posting, a `briefing` of facts by section, a `nurse_guide` with `good_to_know` details and `ask_them` questions worth raising, `verified_qa` answered by the employer, and `what_we_found` on pay against the market and the employer.
+4. **Put pay in context.** `pay_vs_typical` says how a posting compares with similar roles. For the wider picture, call `get_nursing_pay` for that state and specialty.
+5. **Look at the employer when asked.** `search_nursing_employers` matches on the employer's name, so use the full name ("HCA Healthcare", not "HCA") or a hospital's own name, then `get_nursing_employer` with the `slug`. Some profiles are thin; when one is, say so and share its `jobs_url`, which lists that employer's open roles.
+
+## What to show for each job
+
+Employer, city and state, shift, posted pay (or "not stated in the posting"), and the one thing worth knowing: `honest_catch` when there is one, otherwise the strongest of the `floor_highlights`. Include `staff_rating` when present and say it comes from Indeed. Give the job's `url` and its `apply_url`. A posting with `open` false has closed, and one that has been taken down returns a "no longer listed" message; say so and offer the nearest open one.
+
+`new_grads` says what the posting itself states about new graduates. Use the `new_grad` filter only when the nurse says they are a student or new graduate. Use `experience` only when they ask for roles at a stated bar; a nurse with five years also qualifies for roles that ask for less.
+
+## After the list
+
+Applying happens on the job's `apply_url` at Nursing Mastery. This app cannot save a job or apply for the nurse. When they want to keep a shortlist or follow an application, the `career-locker-and-matches` skill has the pages for that.

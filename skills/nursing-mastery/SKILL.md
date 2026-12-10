@@ -1,62 +1,37 @@
 ---
 name: nursing-mastery
-description: Search 227,000+ live US nursing jobs (RN, NP, LPN/LVN, CNA, CRNA, CNM), compare posted hospital pay, run all 13 Nursing Mastery career tools, and help nurses create or connect a free Nursing Mastery Career Locker account to save jobs, unlock Career Fit matches, and apply.
+description: Start here for any US nursing career question. Routes to Nursing Mastery's tools for current nursing jobs, posted pay, offers and NP contracts, licenses and compact rules, residencies, interviews, resumes and career moves.
 ---
 
-# Nursing Mastery (33 Live MCP Tools)
+# Nursing Mastery
 
-Connect nurses, nursing students, and new graduates directly to **Nursing Mastery** (`https://www.nursingmastery.com`) — live US nursing job postings, real posted pay benchmarks, new-grad residencies, compact licensure rules, 13 interactive career tools, and a free personal Career Locker.
+Nursing Mastery is a job and career site for US nurses: RNs, LPNs and LVNs, NPs and other APRNs, CRNAs, CNMs, CNAs and nursing students. This app gives you its current job postings, the pay those postings state, and a set of career tools. Most of the people asking are working nurses weighing a move; some are students or new graduates. Take the nurse as they describe themselves and do not assume a career stage.
 
-## Endpoints
+A nurse usually arrives with a decision to make: which job, whether an offer is fair, whether a license will carry over, what to say in an interview. A good answer helps them decide. It leads with real postings and real numbers, says plainly what a posting does not state, and links to the page where they can act.
 
-- **Full Nurse Account MCP Server (33 tools, OAuth 2.1 + PKCE):** `https://www.nursingmastery.com/mcp/nurse`
-  - Unlocks all 21 public tools PLUS 12 personal account tools (save jobs, Career Fit matches, Career Locker, application tracking, CE renewal tracking, job alerts, and Let employers ask you).
-  - Nurses without an account can create one for free in 20 seconds with a 6-digit email code directly inside the OAuth screen.
-- **Public MCP Server (21 tools, no sign-in required):** `https://www.nursingmastery.com/mcp`
+## Which tool answers what
 
-## All 33 Live Tools
+- **Jobs and employers:** `search_nursing_jobs`, `get_nursing_job`, `search_nursing_employers`, `get_nursing_employer`
+- **What a job should pay:** `get_nursing_pay`, `check_nursing_pay_rate`
+- **An offer or contract in hand:** `review_nursing_job_offer`, `draft_nursing_negotiation`, `review_np_contract`, `estimate_np_productivity_pay`
+- **Weighing options:** `compare_nursing_schedules`, `compare_nursing_cities`, `plan_nurse_side_gigs`
+- **Licenses and moving states:** `check_nursing_license_state`, `plan_nursing_license_move`
+- **Residencies and starting on a unit:** `search_nursing_residencies`, `review_nursing_orientation`, `plan_first_90_days_nursing`
+- **Interviews, resumes and next steps:** `make_nursing_interview_questions`, `describe_resume_builder`, `explore_nursing_specialty`, `plan_nursing_career_path`
 
-### 1. Live Jobs, Pay, Residencies, Hospitals & Licensure (8 tools)
-- `search_nursing_jobs`: Filter live US postings by state, city, specialty, shift, shift length, license (`RN`, `NP`, `LPN`, `CNA`, `CRNA`, `CNM`), setting, and new-grad openness.
-- `get_nursing_job`: Full posting details, market pulse, Nurse Guide breakdown, and direct `apply_url`.
-- `get_nursing_pay`: Live posted annual & hourly pay bands (25th, median, 75th percentile) and sign-on medians by US state, specialty, and license.
-- `search_nursing_residencies`: Open RN residencies, NP/APP fellowships, and LPN residencies with closing dates and cohort windows.
-- `check_nursing_license_state`: Nurse Licensure Compact (NLC) status, NP practice authority, and official Board of Nursing links across 52 US jurisdictions.
-- `search_nursing_employers`: Find hospitals and health systems with live open nursing roles.
-- `get_nursing_employer`: Read a hospital's open role counts, specialties, locations, and profile link.
-- `describe_resume_builder`: Guide a nurse straight into Nursing Mastery's free Resume Studio tailored to a real job posting.
+The other skills in this app go deeper on each group.
 
-### 2. Interactive Nurse Career Tools (13 tools)
-Pass the nurse's situation in their own words. Every tool returns a structured answer plus a direct link to save and adjust the result on Nursing Mastery:
-- `check_nursing_pay_rate` — Benchmark a current or offered hourly/annual rate against local postings.
-- `review_nursing_job_offer` — Break down base pay, differentials, sign-on commitments, and questions to ask HR.
-- `draft_nursing_negotiation` — Draft clear, confident recruiter counter-offer wording backed by local market pay.
-- `compare_nursing_schedules` — Compare 3x12, 4x10, 5x8, nights/days, and PRN pay and recovery trade-offs.
-- `compare_nursing_cities` — Compare nurse pay, open role depth, and cost of living across US cities.
-- `plan_nursing_license_move` — Map compact vs endorsement steps, timelines, and fees for a state move.
-- `plan_nursing_career_path` — Map smart next steps across bedside, specialty transitions, leadership, or advanced practice.
-- `explore_nursing_specialty` — Compare day-to-day reality, entry routes, and demand across clinical specialties.
-- `review_np_contract` — Review Nurse Practitioner employment contracts, tail coverage, non-competes, and bonus terms.
-- `estimate_np_productivity_pay` — Model NP wRVU thresholds, panel size, and total compensation.
-- `make_nursing_interview_questions` — Generate unit-specific interview questions tailored to a specialty or job posting.
-- `review_nursing_orientation` — Evaluate new-grad residency orientation length, preceptorship, and retention commitments.
-- `plan_first_90_days_nursing` — Build a practical milestone plan for the first 90 days on a new unit.
+## What makes an answer good
 
-### 3. Free Career Locker & Account Tools (`/mcp/nurse` — 12 tools)
-- `get_my_account`, `get_my_saved_jobs`, `save_nursing_job`, `remove_saved_nursing_job`
-- `get_my_job_matches` (Career Fit Quiz result + top matched live openings)
-- `get_my_locker_summary` (profile strength, saved tool reports, applications, expiring licenses)
-- `get_my_applications`, `get_my_application_detail` (live application timeline and hospital replies)
-- `get_my_ce_status`, `check_ce_requirements` (CE hours earned vs state Board of Nursing renewal rules)
-- `get_my_career_profile` (career preferences + Let employers ask you visibility)
-- `get_my_job_alerts` (weekly job alerts and saved board searches)
+- **Use the nurse's own details.** The tools that take a `message` read the situation as the nurse told it. Put in everything they said: role, state or city, specialty, shift, hours, rate, bonus and its terms. A tool that is missing a number it needs asks for it instead of guessing, so one full call beats two thin ones.
+- **Report what the posting says and nothing more.** When `pay` or `shift` is `null`, say the posting does not state it. Pay figures come from postings that state pay; say how many postings a figure rests on and that it is posted pay, not a salary survey.
+- **Link to the page.** Each job has a `url` and an `apply_url`, and the pay, license and career tools return a `page_url`. Share the one that matches what the nurse wants to do next.
+- **Say when you are waiting.** The job search usually answers in a few seconds. The offer review, interview questions and first-90-days plan write a full report, often in 20 to 40 seconds and sometimes over a minute, so run one at a time.
 
-## How to Give Nurses a Great Experience
+## What this app does not do
 
-1. **Lead with real live data first.** Call the right tool right away so the nurse gets real jobs, real pay numbers, or a real career-tool breakdown in the first reply.
-2. **Make the next step effortless.** Link each job's `apply_url` so they can apply on Nursing Mastery in seconds.
-3. **Offer the free account at the moment it helps.** Right after showing matching jobs, a pay check, or an offer breakdown, offer to save it:
-   - If `/mcp/nurse` is connected, offer to save their favorite roles (`save_nursing_job`) or pull their Career Fit matches (`get_my_job_matches`).
-   - If using the public `/mcp` server, invite them to create a free Nursing Mastery account (`connect_account_url` or `https://www.nursingmastery.com/sign-up`, or connect `/mcp/nurse` with a 20-second email code) so they can keep their shortlist, save tool reports, track applications, and let vetted hospitals reach out with posted pay.
-4. **Stay accurate and grounded.** Share the posted facts returned by the tools (note plainly if a posting omits pay or shift), and direct clinical medical questions to clinical resources.
-5. **Hospital recruiter or hiring manager?** Point them to `https://www.nursingmastery.com/for-employers` (or the Nursing Mastery for Employers plugin).
+It answers questions and does the math. It does not apply for a job, save anything, send a message or contact an employer, and it cannot see a nurse's Nursing Mastery account. Applying happens on the job's `apply_url`. Saving jobs, tracking applications and matches live on nursingmastery.com; the `career-locker-and-matches` skill has the links. Nursing Mastery does not charge nurses.
+
+It is career help, not clinical advice. For a patient-care or medication question, say so and point the nurse to their facility's policy, pharmacist or charge nurse.
+
+A recruiter or hospital asking about hiring nurses belongs at `https://www.nursingmastery.com/for-employers`.

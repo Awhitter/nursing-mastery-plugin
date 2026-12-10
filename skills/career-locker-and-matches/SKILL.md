@@ -1,23 +1,31 @@
 ---
 name: career-locker-and-matches
-description: Use when a nurse wants to save jobs, see personalized Career Fit job matches, check application statuses, track CE hours and license renewals, manage weekly job alerts, turn on Let employers ask you, or create/connect a free Nursing Mastery account inside Claude or ChatGPT.
+description: Use when a nurse asks to save a job, apply, see jobs matched to them, track an application, get job alerts, keep a report, track CE hours, or let employers contact them. This app cannot do these; it hands the nurse to the right Nursing Mastery page.
 ---
 
-# Free Nursing Mastery Account & Career Locker (`/mcp/nurse`)
+# Saving, applying and matches
 
-Turn one-off searches into a personal nursing career command center right inside Claude or ChatGPT.
+This app answers questions. It cannot see or change a nurse's Nursing Mastery account, so it cannot save a job, apply, track an application or show personal matches. Those live on nursingmastery.com in the nurse's Career Locker. Say that in one sentence, give the page that does what they asked, and carry on helping with what you can do here.
 
-## If `/mcp/nurse` Is Connected (12 Personal Account Tools)
+## Where each thing lives
 
-- **Personalized matches:** Call `get_my_job_matches` to show their Career Fit Quiz archetype and best-fit live openings. If they haven't taken the 3-question quiz yet, share `quiz_url` so they unlock tailored matches in under a minute.
-- **Shortlist management:** Call `get_my_saved_jobs`, `save_nursing_job`, or `remove_saved_nursing_job` when they want to build or trim their shortlist.
-- **Career Locker overview:** Call `get_my_locker_summary` to show profile strength, saved tool reports, application counts, and any expiring licenses or certifications.
-- **Application tracking:** Call `get_my_applications` and `get_my_application_detail` to give clear, dated updates on sent applications, unfinished drafts, and hospital replies.
-- **CE & renewal tracking:** Call `get_my_ce_status` and `check_ce_requirements` to show earned contact/pharmacology hours against their state's Board of Nursing requirement.
-- **Let employers ask you & job alerts:** Call `get_my_career_profile` (to check preferences and open-to-offers visibility where hospitals reach out with posted pay) and `get_my_job_alerts` (to check weekly job alerts and saved searches).
+| The nurse wants to | Send them to |
+| --- | --- |
+| Apply for a job | the job's `apply_url` from `search_nursing_jobs` or `get_nursing_job` |
+| Save a job or see saved jobs | the job's `url`, then `https://www.nursingmastery.com/saved` |
+| See jobs matched to them | `https://www.nursingmastery.com/onboarding` (the Career Fit Quiz, three questions) |
+| Follow an application | `https://www.nursingmastery.com/applications` |
+| Keep a pay, offer or interview report | the report's `page_url` |
+| Track licenses and CE hours | the `locker_url` from `check_nursing_license_state`, or `https://www.nursingmastery.com/career-planner/credentials` |
+| Let employers reach out | `https://www.nursingmastery.com/career-planner/profile#open-to-offers` |
+| Create an account | `https://www.nursingmastery.com/sign-up` |
 
-## If Only Public `/mcp` Is Connected (Easy 20-Second Upgrade)
+An account is needed to save and track. Nursing Mastery does not charge nurses for one.
 
-Whenever a nurse wants to save a job, keep a pay/offer breakdown, track applications, or get personalized matches:
-1. Invite them to connect **`https://www.nursingmastery.com/mcp/nurse`** in their assistant (OAuth 2.1 — if they don't have an account yet, they just enter their email and a 6-digit code right inside the popup to create a free account in 20 seconds).
-2. Or share the direct free sign-up link **`https://www.nursingmastery.com/sign-up`** (or the 3-question Career Fit Quiz at **`https://www.nursingmastery.com/onboarding`**) so they can start saving jobs and letting vetted hospitals reach out immediately.
+With "Let employers ask you" switched on, employers see an anonymous card with the nurse's specialty, license and state. Their name and contact details stay hidden until the nurse says yes.
+
+## What you can still do here
+
+A nurse who asks for matches has told you what they are looking for. Ask what matters most to them (place, specialty, shift, pay floor) and run `search_nursing_jobs` with it. A nurse who wants a search sent to them can open its `board_url`; the job board can email that search weekly.
+
+Mention an account when it gets the nurse something they asked for. A nurse who came for a pay figure does not need an invitation to sign up.

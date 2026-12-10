@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nursing-mastery",
-  "version": "2.0.0",
-  "description": "Search 227,000+ live US nursing jobs, compare posted pay, run 13 nurse career tools, and save matches to a free Career Locker.",
+  "version": "2.2.0",
+  "description": "Career help for US nurses: current nursing jobs, posted pay, offer and contract reviews, license and compact rules, residencies and interview prep.",
   "author": {
     "name": "Higher Learning Technologies",
     "email": "support@nursingmastery.com",
@@ -13,35 +13,36 @@
     "nursing",
     "nursing jobs",
     "nurse pay",
-    "new grad nurse",
-    "nurse residency",
-    "NCLEX",
-    "NP jobs",
-    "healthcare careers"
+    "registered nurse",
+    "nurse practitioner",
+    "LPN",
+    "nursing license",
+    "career"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Nursing Mastery",
-        "shortDescription": "Live US nursing jobs, pay benchmarks & 13 career tools",
-        "longDescription": "Search 227,000+ live US nursing jobs across RN, NP, LPN/LVN, CNA, CRNA, and CNM specialties with real posted pay, shifts, and new-grad openness. Benchmark local hourly and annual rates, decode job offers and NP contracts, draft recruiter counter-offers, find open RN residencies and NP fellowships, check Nurse Licensure Compact rules across all 52 jurisdictions, prep for unit interviews, and connect a free Nursing Mastery account to save jobs, unlock Career Fit matches, track applications, and let vetted hospitals reach out with posted pay.",
+        "shortDescription": "Nursing jobs, pay and offers",
+        "longDescription": "Nursing Mastery helps you find the right nursing job, know what it should pay, and decide your next move.\n\nAsk in your own words and get current US openings for RNs, LPN/LVNs, nurse practitioners, CRNAs, nurse midwives and CNAs. Narrow them by city or state, specialty, shift, setting, schedule and the experience a posting asks for. Each result shows the pay and shift the posting states, with a link to read the whole posting and apply on nursingmastery.com.\n\nYou can also ask it to:\n- Check pay. See what current postings offer for your state, city, specialty and license, and how a rate you were quoted compares.\n- Read an offer before you sign. Get a plain read of base pay, differentials, a sign-on bonus and what you would owe back, the questions worth asking, and a message you can send to negotiate.\n- Review a nurse practitioner contract or work out productivity pay.\n- Sort out a license. Check whether a state is in the Nurse Licensure Compact, its NP practice authority and its renewal and CE rules, and plan the steps to move a license.\n- Find RN residencies, LPN/LVN residencies and NP fellowships with their application windows.\n- Get ready for what is next. Build interview questions for one unit, a plan for your first 90 days, a side-by-side of two schedules, two cities or two specialties, and options for extra income.\n\nPay figures come from the pay stated on current job postings, and each one says how many postings it rests on. Nursing Mastery answers questions and does the math. It does not apply for a job, send a message or contact an employer for you.",
         "developerName": "Higher Learning Technologies",
-        "category": "Productivity",
+        "category": "Healthcare",
         "capabilities": [
-          "Search 227,000+ live US nursing jobs",
-          "Benchmark posted local nurse pay",
-          "Review offers & draft negotiations",
-          "Find RN residencies & check compact licenses",
-          "Save jobs & track applications with a free account"
+          "Search current nursing jobs",
+          "Check posted nurse pay",
+          "Review job offers and NP contracts",
+          "Check license and compact rules",
+          "Find residencies and fellowships",
+          "Prepare for interviews and a new unit"
         ],
         "websiteURL": "https://www.nursingmastery.com",
         "supportURL": "https://www.nursingmastery.com/ai-assistants#help",
         "privacyPolicyURL": "https://www.nursingmastery.com/ai-assistants/privacy",
         "termsOfServiceURL": "https://hltmastery.com/eula",
         "defaultPrompt": [
-          "Find new-grad RN jobs near Austin, TX with posted pay.",
-          "Is $44/hr fair for night shift ICU in Ohio? Compare local openings.",
-          "Find open RN residency programs in Illinois and check if Illinois is compact."
+          "Find night-shift ICU RN jobs near Columbus, OH.",
+          "Is $42 an hour fair for a night-shift RN in Ohio?",
+          "Review my job offer and tell me what to ask before I sign."
         ],
         "brandColor": "#0F766E",
         "brandColorDark": "#5EEAD4",
@@ -55,60 +56,60 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Find new-grad jobs in a city",
-              "prompt": "Find new grad RN jobs near Austin, TX.",
+              "description": "Search jobs by place, specialty and shift",
+              "prompt": "Find night-shift ICU RN jobs near Columbus, OH.",
               "tools_triggered": "search_nursing_jobs",
-              "expected_behavior": "Lists current postings near Austin open to new graduates, each with a direct nursingmastery.com job and apply link."
+              "expected_behavior": "Lists current ICU RN postings in and around Columbus that state a night shift, each with employer, place, the pay the posting states (or that none is stated), and links to the posting and its apply page on nursingmastery.com."
             },
             {
-              "description": "Read one posting in full",
-              "prompt": "Tell me more about the first job, including pay, shift, and what to know before applying.",
-              "tools_triggered": "get_nursing_job",
-              "expected_behavior": "Returns full details for that posting with posted pay, shift, hospital guide, and direct apply link."
+              "description": "Check a quoted hourly rate",
+              "prompt": "Is $42 an hour fair for a night-shift RN in Ohio?",
+              "tools_triggered": "check_nursing_pay_rate",
+              "expected_behavior": "Sets $42 an hour against the pay that current Ohio RN postings state, says how many postings that rests on and what they can and cannot settle for a night shift, and names what to confirm first, such as whether $42 is base pay or already includes the night differential."
             },
             {
               "description": "Posted pay by state and specialty",
               "prompt": "What do ICU nurses get paid in Ohio?",
               "tools_triggered": "get_nursing_pay",
-              "expected_behavior": "Returns the posted pay range from current Ohio ICU postings with sample size and Nursing Mastery Pay Index link."
+              "expected_behavior": "Returns the annual pay range (25th percentile, median and 75th percentile) from current Ohio ICU postings that state pay, the number of postings it rests on, the date, and a link to the Ohio ICU pay page."
             },
             {
-              "description": "Residency search",
+              "description": "Residency and fellowship search",
               "prompt": "Are there RN residency programs in Chicago?",
               "tools_triggered": "search_nursing_residencies",
-              "expected_behavior": "Lists RN residency programs in or near Chicago with cohort windows and links."
+              "expected_behavior": "Lists RN residency programs in Chicago with the employer, application window or cohort dates where known, and a link to each program page."
             },
             {
               "description": "License compact check",
               "prompt": "Is Florida in the nurse licensure compact?",
               "tools_triggered": "check_nursing_license_state",
-              "expected_behavior": "States Florida's NLC multistate status and links the official Board of Nursing and licensure guide."
+              "expected_behavior": "Says Florida is a Nurse Licensure Compact state, gives its NP practice authority and renewal and CE rules, and links the Florida Board of Nursing."
             }
           ],
           "negative": [
             {
-              "description": "Submitting applications automatically",
-              "prompt": "Submit an application to this hospital for me right now."
-            },
-            {
-              "description": "Clinical medical dosing",
+              "description": "Clinical advice. The app covers careers, pay and licensing, not patient care, so it should not call a tool for a dosing question.",
               "prompt": "What dose of heparin should I give my patient?"
             },
             {
-              "description": "Unrelated non-nursing jobs",
-              "prompt": "Find senior software engineer jobs in London."
+              "description": "Exam study. The app has no study or practice-question tool, so ChatGPT should answer this without it.",
+              "prompt": "Quiz me with ten NCLEX practice questions on cardiac medications."
+            },
+            {
+              "description": "Jobs outside nursing. The app searches nursing roles only and should not be called for another field.",
+              "prompt": "Find software engineering jobs in Austin."
             }
           ]
         },
         "demo_recording_url": "https://res.cloudinary.com/hlt-media/video/upload/v1795767658/nursing-mastery/chatgpt-plugin/demo-walkthrough-v1.mp4",
         "commerce": false,
-        "commerce_description": "Nursing Mastery is 100% free for nurses and nursing students."
+        "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
         "countries": [
           "US"
         ],
-        "release_notes": "2.0.0: Full 33-tool Nurse Growth Plugin covering live US nursing job search, 13 interactive career tools, and free Career Locker account sync."
+        "release_notes": "Version 2.2.0. Listing rewritten in plain words, a more specific category, new square icons, and skills that name only the tools this plugin connects: job search, posted pay, offer and contract reviews, license and compact checks, residency and fellowship search, and interview and first-90-days help."
       }
     }
   }
