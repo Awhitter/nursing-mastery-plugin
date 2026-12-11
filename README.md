@@ -32,7 +32,7 @@ Career tools answer in a card too, and the free account signs in with an email c
 claude mcp add --transport http nursing-mastery https://www.nursingmastery.com/mcp/nurse
 ```
 
-**ChatGPT** — Search the app directory for Nursing Mastery. If you use developer mode, add a connector with the `/mcp` address.
+**ChatGPT** — In developer mode, connect to `https://www.nursingmastery.com/mcp`. Once the listing is published, search the directory for Nursing Mastery.
 
 **Cursor, VS Code and other MCP clients:**
 
