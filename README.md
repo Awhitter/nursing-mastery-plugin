@@ -18,6 +18,8 @@ Asked "Find new-grad RN jobs near Austin, TX with posted pay", the assistant sho
 
 <img src="docs/screenshots/job-search.jpg" alt="Job search card listing Austin RN postings with pay, Apply, Quick brief and Details buttons" width="560">
 
+Select a posting and ask “What experience should I highlight for this unit?” The assistant can show what the posting asks for and open [Resume Studio](https://www.nursingmastery.com/tools/resume-studio) or [interview questions](https://www.nursingmastery.com/tools/unit-interview-card) with the job selected. The link carries the public job ID. Your work history stays out of the URL.
+
 Career tools answer in a card too, and the free account signs in with an email code:
 
 <img src="docs/screenshots/pay-check.jpg" alt="Pay check card for $44 an hour ICU nights in Columbus" width="560"> <img src="docs/screenshots/sign-in.jpg" alt="Sign in to connect ChatGPT page with an email code" width="220">
@@ -30,7 +32,7 @@ Career tools answer in a card too, and the free account signs in with an email c
 claude mcp add --transport http nursing-mastery https://www.nursingmastery.com/mcp/nurse
 ```
 
-**ChatGPT:** search the app directory for Nursing Mastery once it is listed. Until then, with developer mode on, add a connector with the `/mcp` address.
+**ChatGPT** — In developer mode, connect to `https://www.nursingmastery.com/mcp`. Once the listing is published, search the directory for Nursing Mastery.
 
 **Cursor, VS Code and other MCP clients:**
 

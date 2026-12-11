@@ -23,4 +23,6 @@ Employer, city and state, shift, posted pay (or "not stated in the posting"), an
 
 ## After the list
 
+If the nurse picks an opening, use the matching link from `get_nursing_job`. The `resume_url` opens the resume builder with that job selected. The `questions_url` prepares questions for that unit. Share whichever helps with the next step.
+
 Applying happens on the job's `apply_url` at Nursing Mastery. This app cannot save a job or apply for the nurse. When they want to keep a shortlist or follow an application, the `career-locker-and-matches` skill has the pages for that.

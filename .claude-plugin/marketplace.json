@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official Nursing Mastery plugin: live US nursing jobs, posted pay, residencies, compact license checks and free career tools.",
-    "version": "2.2.0"
+    "version": "2.3.0"
   },
   "plugins": [
     {
       "name": "nursing-mastery",
       "source": "./",
-      "description": "Career help for US nurses: current nursing jobs, posted pay, offer and contract reviews, license and compact rules, residencies and interview prep.",
-      "version": "2.2.0",
+      "description": "Find US nursing jobs, tailor a resume to a posting, prepare for an interview, check posted pay, compare offers and NP contracts, and plan a license move.",
+      "version": "2.3.0",
       "author": {
         "name": "Higher Learning Technologies",
         "email": "support@nursingmastery.com"
@@ -27,7 +27,8 @@
         "nurse-pay",
         "new-grad",
         "residency",
-        "nclex",
+        "nursing-resume",
+        "nursing-interview",
         "career-tools"
       ]
     }

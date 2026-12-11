@@ -19,7 +19,16 @@ A nurse usually arrives with a decision to make: which job, whether an offer is 
 - **Residencies and starting on a unit:** `search_nursing_residencies`, `review_nursing_orientation`, `plan_first_90_days_nursing`
 - **Interviews, resumes and next steps:** `make_nursing_interview_questions`, `describe_resume_builder`, `explore_nursing_specialty`, `plan_nursing_career_path`
 
-The other skills in this app go deeper on each group.
+## Which activities open on Nursing Mastery
+
+When the nurse wants to do one of these, share the matching link. For a tour of everything available, use [career tools](https://www.nursingmastery.com/tools?utm_source=nursingmastery-mcp&utm_medium=ai_assistant).
+
+- [Find specialties that fit my work style](https://www.nursingmastery.com/tools/pulse?utm_source=nursingmastery-mcp&utm_medium=ai_assistant)
+- [Practice an interview out loud](https://www.nursingmastery.com/tools/interview-studio?utm_source=nursingmastery-mcp&utm_medium=ai_assistant)
+- [Compare telehealth NP licensing plans](https://www.nursingmastery.com/tools/telehealth-np-planner?utm_source=nursingmastery-mcp&utm_medium=ai_assistant)
+- [Build my clinical skills passport](https://www.nursingmastery.com/tools/skills-check?utm_source=nursingmastery-mcp&utm_medium=ai_assistant)
+
+For a resume, use the selected job's `resume_url` or get the general link from `describe_resume_builder`. For residency windows use `search_nursing_residencies`, then offer the [residency finder](https://www.nursingmastery.com/tools/new-grad-radar?utm_source=nursingmastery-mcp&utm_medium=ai_assistant) to browse programs.
 
 ## What makes an answer good
 

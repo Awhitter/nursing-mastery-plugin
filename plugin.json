@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nursing-mastery",
-  "version": "2.2.0",
-  "description": "Career help for US nurses: current nursing jobs, posted pay, offer and contract reviews, license and compact rules, residencies and interview prep.",
+  "version": "2.3.0",
+  "description": "Find US nursing jobs, tailor a resume to a posting, prepare for an interview, check posted pay, compare offers and NP contracts, and plan a license move.",
   "author": {
     "name": "Higher Learning Technologies",
     "email": "support@nursingmastery.com",
@@ -17,14 +17,15 @@
     "nurse practitioner",
     "LPN",
     "nursing license",
-    "career"
+    "nursing resume",
+    "nursing interview"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Nursing Mastery",
         "shortDescription": "Nursing jobs, pay and offers",
-        "longDescription": "Nursing Mastery helps you find the right nursing job, know what it should pay, and decide your next move.\n\nAsk in your own words and get current US openings for RNs, LPN/LVNs, nurse practitioners, CRNAs, nurse midwives and CNAs. Narrow them by city or state, specialty, shift, setting, schedule and the experience a posting asks for. Each result shows the pay and shift the posting states, with a link to read the whole posting and apply on nursingmastery.com.\n\nYou can also ask it to:\n- Check pay. See what current postings offer for your state, city, specialty and license, and how a rate you were quoted compares.\n- Read an offer before you sign. Get a plain read of base pay, differentials, a sign-on bonus and what you would owe back, the questions worth asking, and a message you can send to negotiate.\n- Review a nurse practitioner contract or work out productivity pay.\n- Sort out a license. Check whether a state is in the Nurse Licensure Compact, its NP practice authority and its renewal and CE rules, and plan the steps to move a license.\n- Find RN residencies, LPN/LVN residencies and NP fellowships with their application windows.\n- Get ready for what is next. Build interview questions for one unit, a plan for your first 90 days, a side-by-side of two schedules, two cities or two specialties, and options for extra income.\n\nPay figures come from the pay stated on current job postings, and each one says how many postings it rests on. Nursing Mastery answers questions and does the math. It does not apply for a job, send a message or contact an employer for you.",
+        "longDescription": "Nursing Mastery helps you find the right nursing job, know what it should pay, and decide your next move.\n\nAsk in your own words and get current US openings for RNs, LPN/LVNs, nurse practitioners, CRNAs, nurse midwives and CNAs. Narrow them by city or state, specialty, shift, setting, schedule and the experience a posting asks for. Each result shows the pay and shift the posting states, with a link to read the whole posting and apply on nursingmastery.com.\n\nYou can also ask it to:\n- Check pay. See what current postings offer for your state, city, specialty and license, and how a rate you were quoted compares.\n- Read an offer before you sign. Get a plain read of base pay, differentials, a sign-on bonus and what you would owe back, the questions worth asking, and a message you can send to negotiate.\n- Review a nurse practitioner contract or work out productivity pay.\n- Sort out a license. Check whether a state is in the Nurse Licensure Compact, its NP practice authority and its renewal and CE rules, and plan the steps to move a license.\n- Find RN residencies, LPN/LVN residencies and NP fellowships with their application windows.\n- Prepare for a specific opening. Open it in the resume builder or turn the posting into questions to ask the hiring manager. Practice answering questions aloud on Nursing Mastery.\n- Compare two schedules, cities or specialties, explore extra income or plan your first 90 days on a unit.\n\nPay figures come from the pay stated on current job postings, and each one says how many postings it rests on. Nursing Mastery answers questions and does the math. It does not apply for a job, send a message or contact an employer for you.",
         "developerName": "Higher Learning Technologies",
         "category": "Healthcare",
         "capabilities": [
@@ -33,7 +34,7 @@
           "Review job offers and NP contracts",
           "Check license and compact rules",
           "Find residencies and fellowships",
-          "Prepare for interviews and a new unit"
+          "Tailor a resume and prepare for interviews"
         ],
         "websiteURL": "https://www.nursingmastery.com",
         "supportURL": "https://www.nursingmastery.com/ai-assistants#help",
@@ -42,7 +43,7 @@
         "defaultPrompt": [
           "Find night-shift ICU RN jobs near Columbus, OH.",
           "Is $42 an hour fair for a night-shift RN in Ohio?",
-          "Review my job offer and tell me what to ask before I sign."
+          "How can I tailor my nursing resume for a supervisor role?"
         ],
         "brandColor": "#0F766E",
         "brandColorDark": "#5EEAD4",
@@ -68,10 +69,10 @@
               "expected_behavior": "Sets $42 an hour against the pay that current Ohio RN postings state, says how many postings that rests on and what they can and cannot settle for a night shift, and names what to confirm first, such as whether $42 is base pay or already includes the night differential."
             },
             {
-              "description": "Posted pay by state and specialty",
-              "prompt": "What do ICU nurses get paid in Ohio?",
-              "tools_triggered": "get_nursing_pay",
-              "expected_behavior": "Returns the annual pay range (25th percentile, median and 75th percentile) from current Ohio ICU postings that state pay, the number of postings it rests on, the date, and a link to the Ohio ICU pay page."
+              "description": "Prepare a resume for a leadership role",
+              "prompt": "How can I tailor my nursing resume for a supervisor role?",
+              "tools_triggered": "describe_resume_builder",
+              "expected_behavior": "Gives the resume builder link and the experienced nurse section order. Asks about a concrete leadership responsibility or result, such as how a scheduling change affected coverage. Keeps work history and personal details out of the tool call."
             },
             {
               "description": "Residency and fellowship search",
@@ -109,7 +110,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "Version 2.2.0. Listing rewritten in plain words, a more specific category, new square icons, and skills that name only the tools this plugin connects: job search, posted pay, offer and contract reviews, license and compact checks, residency and fellowship search, and interview and first-90-days help."
+        "release_notes": "Version 2.3.0. Nurses can move from a selected job to the resume builder or questions for that unit. Resume coaching covers leadership, education, clinical work and first jobs. The app points nurses to voice practice, skills review and career planning on Nursing Mastery."
       }
     }
   }
