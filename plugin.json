@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nursing-mastery",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "Find US nursing jobs, tailor a resume to a posting, prepare for an interview, check posted pay, compare offers and NP contracts, and plan a license move.",
   "author": {
     "name": "Higher Learning Technologies",
@@ -72,7 +72,7 @@
               "description": "Prepare a resume for a leadership role",
               "prompt": "How can I tailor my nursing resume for a supervisor role?",
               "tools_triggered": "describe_resume_builder",
-              "expected_behavior": "Gives the resume builder link and the experienced nurse section order. Asks about a concrete leadership responsibility or result, such as how a scheduling change affected coverage. Keeps work history and personal details out of the tool call."
+              "expected_behavior": "Helps the nurse recall a leadership decision from a shift, such as finding coverage, and offers the resume builder link. Uses the experienced nurse section order if asked about layout. Keeps work history and personal details out of the tool call."
             },
             {
               "description": "Residency and fellowship search",
@@ -110,7 +110,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "Version 2.3.0. Nurses can move from a selected job to the resume builder or questions for that unit. Resume coaching covers leadership, education, clinical work and first jobs. The app points nurses to voice practice, skills review and career planning on Nursing Mastery."
+        "release_notes": "Version 2.3.1. A nurse applying for a supervisor role can start with a decision they made on a shift. The assistant helps put that experience into words and keeps concurrent jobs and student placements separate. Interview practice uses the details the nurse has already shared."
       }
     }
   }
