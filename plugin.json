@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nursing-mastery",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "description": "Find US nursing jobs, tailor a resume to a posting, prepare for an interview, check posted pay, compare offers and NP contracts, and plan a license move.",
   "author": {
     "name": "Higher Learning Technologies",
@@ -45,8 +45,8 @@
           "Is $42 an hour fair for a night-shift RN in Ohio?",
           "How can I tailor my nursing resume for a supervisor role?"
         ],
-        "brandColor": "#0F766E",
-        "brandColorDark": "#5EEAD4",
+        "brandColor": "#0B2247",
+        "brandColorDark": "#8FB5F8",
         "composerIcon": "./assets/icon.png",
         "composerIconDark": "./assets/icon-dark.png",
         "logo": "./assets/logo.png",
@@ -110,7 +110,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "Version 2.3.1. A nurse applying for a supervisor role can start with a decision they made on a shift. The assistant helps put that experience into words and keeps concurrent jobs and student placements separate. Interview practice uses the details the nurse has already shared."
+        "release_notes": "Version 2.4.0. Adds instant PULSE work-style fit matching, live Hospital Check pay dossiers, multi-state NP telehealth payback planning, clinical Skills Passports, nurse-manager interview practice questions, non-PII Resume Studio clinical ATS handoffs, board-sourced 52-jurisdiction CEU lookups, and signed 24-hour continuation links into Nursing Mastery."
       }
     }
   }

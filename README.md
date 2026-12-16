@@ -6,8 +6,8 @@ Built by Higher Learning Technologies, the team behind NCLEX Mastery.
 
 | Address | Sign-in | What it does |
 |---|---|---|
-| `https://www.nursingmastery.com/mcp` | None | 22 tools: job search, posted pay, residencies, license checks, employer profiles, side-gig pay, and 13 career tools |
-| `https://www.nursingmastery.com/mcp/nurse` | Free Nursing Mastery account (email code) | The same 22 plus 14 of the nurse's own: saved jobs, Career Fit matches, applications, CE hours, job alerts, career profile and "Let employers ask you" |
+| `https://www.nursingmastery.com/mcp` | None | 34 tools: job search, posted pay, Hospital Check dossiers, PULSE work-style match, residencies, schools, license and 52-jurisdiction CE checks, NP telehealth planning, clinical skills passport, interview practice, resume handoff, employer profiles, side-gig pay, and 13 career tools |
+| `https://www.nursingmastery.com/mcp/nurse` | Free Nursing Mastery account (email code) | The same 34 plus 14 of the nurse's own (48 total): saved jobs, Career Fit matches, applications, CE hours, job alerts, career profile and "Let employers ask you" |
 | `https://www.nursingmastery.com/mcp/employers` | None | For hospital recruiters: local pay benchmarks, competing postings, application routing and hiring terms ([separate plugin](https://github.com/Awhitter/nursing-mastery-employers-plugin)) |
 
 Setup guide: https://www.nursingmastery.com/ai-assistants · Privacy: https://www.nursingmastery.com/ai-assistants/privacy
