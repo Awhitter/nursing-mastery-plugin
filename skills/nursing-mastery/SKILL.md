@@ -11,24 +11,26 @@ A nurse usually arrives with a decision to make: which job, whether an offer is 
 
 ## Which tool answers what
 
-- **Jobs and employers:** `search_nursing_jobs`, `get_nursing_job`, `search_nursing_employers`, `get_nursing_employer`
+- **Jobs and hospitals:** `search_nursing_jobs`, `get_nursing_job`, `search_nursing_employers`, `get_nursing_employer`, `check_hospital_dossier`
 - **What a job should pay:** `get_nursing_pay`, `check_nursing_pay_rate`
 - **An offer or contract in hand:** `review_nursing_job_offer`, `draft_nursing_negotiation`, `review_np_contract`, `estimate_np_productivity_pay`
-- **Weighing options:** `compare_nursing_schedules`, `compare_nursing_cities`, `plan_nurse_side_gigs`
-- **Licenses and moving states:** `check_nursing_license_state`, `plan_nursing_license_move`
-- **Residencies and starting on a unit:** `search_nursing_residencies`, `review_nursing_orientation`, `plan_first_90_days_nursing`
-- **Interviews, resumes and next steps:** `make_nursing_interview_questions`, `describe_resume_builder`, `explore_nursing_specialty`, `plan_nursing_career_path`
+- **Weighing options and work style:** `run_nurse_pulse_match`, `compare_nursing_schedules`, `compare_nursing_cities`, `plan_nurse_side_gigs`
+- **Which kinds of nursing exist and how to move between them:** `explore_nursing_careers`, `map_nursing_bridge`, `preview_nursing_shift`
+- **Licenses, CEUs and telehealth:** `check_nursing_license_state`, `check_nursing_ce_requirements`, `plan_nursing_license_move`, `plan_telehealth_np_states`
+- **Schools, residencies and starting on a unit:** `search_nursing_schools`, `search_nursing_residencies`, `review_nursing_orientation`, `plan_first_90_days_nursing`, `build_nurse_skills_passport`
+- **Interviews, resumes and next steps:** `practice_nurse_interview`, `make_nursing_interview_questions`, `seed_nursing_resume`, `describe_resume_builder`, `explore_nursing_specialty`, `plan_nursing_career_path`
+- **Tool quality feedback:** `submit_tool_feedback` (non-PII feedback when the nurse rates whether a tool answer helped)
 
-## Which activities open on Nursing Mastery
+## Which interactive tools open on Nursing Mastery
 
-When the nurse wants to do one of these, share the matching link. For a tour of everything available, use [career tools](https://www.nursingmastery.com/tools?utm_source=nursingmastery-mcp&utm_medium=ai_assistant).
+Start with the matching tool above to give an immediate structured answer in chat, and share the returned `handoff_url` (or `page_url`) so the nurse can continue interactively and save to a free Locker without re-typing. For a tour of everything available, use [career tools](https://www.nursingmastery.com/tools?utm_source=nursingmastery-mcp&utm_medium=ai_assistant).
 
-- [Find specialties that fit my work style](https://www.nursingmastery.com/tools/pulse?utm_source=nursingmastery-mcp&utm_medium=ai_assistant)
-- [Practice an interview out loud](https://www.nursingmastery.com/tools/interview-studio?utm_source=nursingmastery-mcp&utm_medium=ai_assistant)
-- [Compare telehealth NP licensing plans](https://www.nursingmastery.com/tools/telehealth-np-planner?utm_source=nursingmastery-mcp&utm_medium=ai_assistant)
-- [Build my clinical skills passport](https://www.nursingmastery.com/tools/skills-check?utm_source=nursingmastery-mcp&utm_medium=ai_assistant)
+- [Find specialties that fit my work style](https://www.nursingmastery.com/tools/pulse?utm_source=nursingmastery-mcp&utm_medium=ai_assistant) (`run_nurse_pulse_match`)
+- [Practice an interview out loud](https://www.nursingmastery.com/tools/interview-studio?utm_source=nursingmastery-mcp&utm_medium=ai_assistant) (`practice_nurse_interview`)
+- [Compare telehealth NP licensing plans](https://www.nursingmastery.com/tools/telehealth-np-planner?utm_source=nursingmastery-mcp&utm_medium=ai_assistant) (`plan_telehealth_np_states`)
+- [Build my clinical skills passport](https://www.nursingmastery.com/tools/skills-check?utm_source=nursingmastery-mcp&utm_medium=ai_assistant) (`build_nurse_skills_passport`)
 
-For a resume, use the selected job's `resume_url` or get the general link from `describe_resume_builder`. For residency windows use `search_nursing_residencies`, then offer the [residency finder](https://www.nursingmastery.com/tools/new-grad-radar?utm_source=nursingmastery-mcp&utm_medium=ai_assistant) to browse programs.
+For a resume, use the selected job's `resume_url`, call `seed_nursing_resume` for a clinical ATS checklist and non-PII handoff link, or call `describe_resume_builder` for stage layouts. For residency windows use `search_nursing_residencies`, then offer the [residency finder](https://www.nursingmastery.com/tools/new-grad-radar?utm_source=nursingmastery-mcp&utm_medium=ai_assistant) to browse programs.
 
 ## What makes an answer good
 
