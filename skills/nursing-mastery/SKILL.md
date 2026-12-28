@@ -19,6 +19,7 @@ A nurse usually arrives with a decision to make: which job, whether an offer is 
 - **Licenses, CEUs and telehealth:** `check_nursing_license_state`, `check_nursing_ce_requirements`, `plan_nursing_license_move`, `plan_telehealth_np_states`
 - **Schools, residencies and starting on a unit:** `search_nursing_schools`, `search_nursing_residencies`, `review_nursing_orientation`, `plan_first_90_days_nursing`, `build_nurse_skills_passport`
 - **Interviews, resumes and next steps:** `practice_nurse_interview`, `make_nursing_interview_questions`, `seed_nursing_resume`, `describe_resume_builder`, `explore_nursing_specialty`, `plan_nursing_career_path`
+- **Something to read:** `search_nursing_guides` (published career guides, each with its link)
 - **Tool quality feedback:** `submit_tool_feedback` (non-PII feedback when the nurse rates whether a tool answer helped)
 
 ## Which interactive tools open on Nursing Mastery

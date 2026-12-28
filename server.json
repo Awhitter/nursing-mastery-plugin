@@ -1,10 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.nursingmastery/jobs",
-  "title": "Nursing Mastery",
-  "description": "Live US nursing jobs, posted hospital pay, 13 career tools, and free Career Locker.",
-  "version": "1.0.0",
+  "title": "Nursing Mastery Jobs",
+  "description": "US nursing jobs, posted pay, residencies, licensure, and career tools for nurses and students.",
+  "version": "2.4.0",
   "websiteUrl": "https://www.nursingmastery.com/ai-assistants",
+  "repository": {
+    "url": "https://github.com/Awhitter/nursing-mastery-plugin",
+    "source": "github"
+  },
   "icons": [
     {
       "src": "https://www.nursingmastery.com/icon.png",
@@ -19,9 +23,5 @@
       "type": "streamable-http",
       "url": "https://www.nursingmastery.com/mcp"
     }
-  ],
-  "repository": {
-    "url": "https://github.com/Awhitter/nursing-mastery-plugin",
-    "source": "github"
-  }
+  ]
 }

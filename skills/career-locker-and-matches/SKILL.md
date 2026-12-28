@@ -5,7 +5,7 @@ description: Use when a nurse asks to save a job, apply, see jobs matched to the
 
 # Saving, applying and matches
 
-This app answers questions. It cannot see or change a nurse's Nursing Mastery account, so it cannot save a job, apply, track an application or show personal matches. Those live on nursingmastery.com in the nurse's Career Locker. Say that in one sentence, give the page that does what they asked, and carry on helping with what you can do here.
+This app answers questions. It cannot see or change a nurse's Nursing Mastery account, so it cannot save a job, apply, track an application or show personal matches. Those live on nursingmastery.com in the nurse's Nursing Mastery account. Say that in one sentence, give the page that does what they asked, and carry on helping with what you can do here.
 
 ## Where each thing lives
 
@@ -13,7 +13,7 @@ This app answers questions. It cannot see or change a nurse's Nursing Mastery ac
 | --- | --- |
 | Apply for a job | the job's `apply_url` from `search_nursing_jobs` or `get_nursing_job` |
 | Save a job or see saved jobs | the job's `url`, then `https://www.nursingmastery.com/saved` |
-| See jobs matched to them | `https://www.nursingmastery.com/onboarding` (the Career Fit Quiz, three questions) |
+| See jobs matched to them | `https://www.nursingmastery.com/tools/pulse` (the Nursing personality quiz / PULSE) |
 | Follow an application | `https://www.nursingmastery.com/applications` |
 | Keep a pay, offer or interview report | the report's `page_url` |
 | Track licenses and CE hours | the `locker_url` from `check_nursing_license_state`, or `https://www.nursingmastery.com/career-planner/credentials` |
